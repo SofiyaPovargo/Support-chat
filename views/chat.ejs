@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Чат Поддержки</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="sidebar">
+            <h3>В сети:</h3>
+            <ul id="users-list"></ul>
+            <a href="/" class="leave-btn">Покинуть чат</a>
+        </div>
+        <div class="chat-main">
+            <div class="chat-header">
+                <h2>Чат Поддержки</h2>
+                <p>Вы вошли как: <strong><%= username %></strong> (<%= role === 'support' ? 'Поддержка' : 'Клиент' %>)</p>
+            </div>
+            <div id="messages"></div>
+            <form id="chat-form">
+                <input type="text" id="msg-input" placeholder="Введите сообщение..." autocomplete="off" required>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Передаем данные из EJS в JS -->
+    <script>
+        const currentUser = "<%= username %>";
+        const currentRole = "<%= role %>";
+    </script>
+    
+    <!-- Подключение Socket.IO и клиентского скрипта -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/chat.js"></script>
+</body>
+</html>
