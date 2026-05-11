@@ -16,7 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 const activeUsers = {};
 
 app.get('/', (req, res) => {
-    resizeBy.render('index');
+    res.render('index');
 });
 
 app.get('/chat', (req, res) => {
