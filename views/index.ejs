@@ -2,19 +2,20 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Главная - Вход в чат</title>
-    <link rel="stylesheet" href="/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в чат поддержки</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div class="container">
-        <h1>Лабораторная работа №9</h1>
+        <h1>Чат поддержки</h1>
         <div class="login-box">
-            <h2>Вход в Чат Поддержки</h2>
             <form action="/chat" method="GET">
                 <input type="text" name="username" placeholder="Введите ваше имя" required>
-                <select name="role">
-                    <option value="client">Я Клиент</option>
-                    <option value="support">Я Агент поддержки</option>
+                <select name="role" required>
+                    <option value="">Выберите роль</option>
+                    <option value="client">Клиент</option>
+                    <option value="support">Служба поддержки</option>
                 </select>
                 <button type="submit">Войти в чат</button>
             </form>

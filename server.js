@@ -1,8 +1,7 @@
 const express = require('express');
 const http = require('http');
-const {Server} = require('socket.io');
+const { Server } = require('socket.io');
 const path = require('path');
-const { use } = require('react');
 
 const app = express();
 const server = http.createServer(app);
@@ -25,23 +24,28 @@ app.get('/chat', (req, res) => {
     res.render('chat', { username, role });
 });
 
-io.on('connection', (soket) => {
-    soket.on('join_chat', ({ username, role }) => {
-        soket.username = username;
-        soket.role = role;
-        activeUsers[soket.id] = { username, role };
+io.on('connection', (socket) => {
+    console.log('New client connected');
 
-        const roleName = role === 'support' ? 'Служба поддержки' : 'Клиента';
+    socket.on('join_chat', ({ username, role }) => {
+        socket.username = username;
+        socket.role = role;
+        activeUsers[socket.id] = { username, role, id: socket.id };
+
+        const roleName = role === 'support' ? 'Служба поддержки' : 'Клиент';
         io.emit('system_message', `[${roleName}] ${username} присоединился к чату.`);
         io.emit('update_users', Object.values(activeUsers));
+        
+        console.log(`${username} (${role}) joined. Active users:`, Object.keys(activeUsers).length);
     });
 
-    soket.on('chat_message', (msg) => {
+    socket.on('chat_message', (msg) => {
+        console.log(`Message from ${socket.username}: ${msg}`);
         io.emit('chat_message', {
             username: socket.username,
             role: socket.role,
             text: msg,
-            time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit'})
+            time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
         });
     });
     
@@ -50,6 +54,7 @@ io.on('connection', (soket) => {
             io.emit('system_message', `${socket.username} покинул чат.`);
             delete activeUsers[socket.id];
             io.emit('update_users', Object.values(activeUsers));
+            console.log(`${socket.username} disconnected`);
         }
     });
 });
